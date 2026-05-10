@@ -4,11 +4,11 @@ import {
 } from "@heroicons/react/24/outline";
 import { Link } from "react-router-dom";
 import { useCartStore } from "../../store/useCartStore";
-
+import { useUIStore } from "../../store/useUIStore";
 const Navbar = () => {
   // گرفتن تعداد آیتم‌ها از استور
   const itemCount = useCartStore((state) => state.getItemCount());
-
+const openCart = useUIStore((state) => state.openCart);
   return (
     <header className="sticky top-0 z-50 backdrop-blur-md bg-white/70 border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -48,17 +48,14 @@ const Navbar = () => {
           </div>
 
           {/* Cart Icon (فقط همین یدونه موند) */}
-          <Link to="/cart" className="relative">
-            <ShoppingBagIcon className="h-6 w-6 text-gray-800" />
-
-            {/* نمایش تعداد فقط اگر بیشتر از 0 بود */}
-            {itemCount > 0 && (
-              <span className="absolute -top-2 -right-2 bg-indigo-600 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
-                {itemCount}
-              </span>
-            )}
-          </Link>
-
+        <button onClick={openCart} className="relative">
+  <ShoppingBagIcon className="h-6 w-6 text-gray-800" />
+  {itemCount > 0 && (
+    <span className="absolute -top-2 -right-2 bg-indigo-600 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
+      {itemCount}
+    </span>
+  )}
+</button>
         </div>
       </div>
     </header>

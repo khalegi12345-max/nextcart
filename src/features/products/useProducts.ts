@@ -1,10 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { getProductById } from "../../services/productsService";
+import { getProducts } from "../../services/productsService";
 
-export const useProduct = (id: string) => {
+export const useProducts = () => {
   return useQuery({
-    queryKey: ["product", id],
-    queryFn: () => getProductById(id),
-    enabled: !!id,
+    queryKey: ["products"],
+    queryFn: getProducts,
   });
 };

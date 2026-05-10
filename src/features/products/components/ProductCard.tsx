@@ -2,6 +2,7 @@ import type { Product } from "../../../types/Product";
 import { useCartStore } from "../../../store/useCartStore";
 import { ShoppingBagIcon } from "@heroicons/react/24/outline";
 import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
 
 interface Props {
   product: Product;
@@ -39,9 +40,13 @@ const ProductCard = ({ product }: Props) => {
 
       {/* دکمه جدا از Link که باعث navigation نشه */}
       <button
-        onClick={() => addItem({ ...product, quantity: 1 })}
+        onClick={() => {
+          addItem({ ...product, quantity: 1 });
+
+          toast.success(`${product.title.slice(0, 25)} added to cart 🛒`);
+        }}
         className="w-full mt-4 bg-gray-900 text-white py-2.5 rounded-xl font-medium 
-                   hover:bg-indigo-600 transition flex items-center justify-center gap-2"
+             hover:bg-indigo-600 transition flex items-center justify-center gap-2"
       >
         <ShoppingBagIcon className="h-5 w-5" />
         Add to Cart

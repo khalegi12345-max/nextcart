@@ -1,37 +1,63 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
 import HomePage from "../pages/HomePage";
-import MainLayout from "../components/layout/MainLayout";
 import ProductDetailPage from "../pages/ProductDetailPage";
-import CartPage from "../pages/CartPage";
+import MainLayout from "../components/layout/MainLayout";
+import ShopPage from "../pages/ShopPage";
+import LoginPage from "../pages/LoginPage";
+import ProtectedRoute from "./ProtectedRoute";
+import ProfilePage from "../pages/ProfilePage";
 
 const AppRouter = () => {
+  const location = useLocation();
+
   return (
-    <Routes>
-      <Route
-        path="/"
-        element={
-          <MainLayout>
-            <HomePage />
-          </MainLayout>
-        }
-      />
-      <Route
-        path="/product/:id"
-        element={
-          <MainLayout>
-            <ProductDetailPage />
-          </MainLayout>
-        }
-      />
-      <Route
-        path="/cart"
-        element={
-          <MainLayout>
-            <CartPage />
-          </MainLayout>
-        }
-      />
-    </Routes>
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route
+          path="/"
+          element={
+            <MainLayout>
+              <HomePage />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/product/:id"
+          element={
+            <MainLayout>
+              <ProductDetailPage />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/shop"
+          element={
+            <MainLayout>
+              <ShopPage />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/login"
+          element={
+            <MainLayout>
+              <LoginPage />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <MainLayout>
+                <ProfilePage />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
+    </AnimatePresence>
   );
 };
 
