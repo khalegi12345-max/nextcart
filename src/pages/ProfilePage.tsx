@@ -1,36 +1,26 @@
+import { useState } from "react";
+import ProfileSidebar from "../components/profile/ProfileSidebar";
+import ProfileOverview from "../components/profile/ProfileOverview";
+import ProfileSecurity from "../components/profile/ProfileSecurity";
+import ProfileOrders from "../components/profile/ProfileOrders";
 import { useAuth } from "../features/auth/useAuth";
-import PageWrapper from "../components/layout/PageWrapper";
 
 const ProfilePage = () => {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
+  const [activeTab, setActiveTab] = useState("overview");
 
   if (!user) return null;
 
   return (
-    <PageWrapper>
-      <div className="max-w-lg mx-auto bg-white p-8 rounded-2xl shadow mt-20">
-        <h1 className="text-2xl font-bold mb-6">My Profile</h1>
+    <div className="max-w-6xl mx-auto mt-10 grid md:grid-cols-4 gap-8">
+      <ProfileSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
-        <div className="space-y-4">
-          <div>
-            <p className="text-gray-500 text-sm">Name</p>
-            <p className="font-medium">{user.name}</p>
-          </div>
-
-          <div>
-            <p className="text-gray-500 text-sm">Email</p>
-            <p className="font-medium">{user.email}</p>
-          </div>
-        </div>
-
-        <button
-          onClick={logout}
-          className="mt-8 w-full bg-red-500 hover:bg-red-600 text-white py-2 rounded-lg transition"
-        >
-          Logout
-        </button>
+      <div className="md:col-span-3 bg-white dark:bg-gray-800 p-8 rounded-2xl shadow">
+        {activeTab === "overview" && <ProfileOverview />}
+        {activeTab === "orders" && <ProfileOrders />}
+        {activeTab === "security" && <ProfileSecurity />}
       </div>
-    </PageWrapper>
+    </div>
   );
 };
 

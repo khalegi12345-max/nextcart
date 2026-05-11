@@ -1,10 +1,9 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
-import HomePage from "../pages/HomePage";
 import ProductDetailPage from "../pages/ProductDetailPage";
 import MainLayout from "../components/layout/MainLayout";
 import ShopPage from "../pages/ShopPage";
-import LoginPage from "../pages/LoginPage";
+import AuthPage from "../pages/AuthPage";
 import ProtectedRoute from "./ProtectedRoute";
 import ProfilePage from "../pages/ProfilePage";
 
@@ -18,7 +17,7 @@ const AppRouter = () => {
           path="/"
           element={
             <MainLayout>
-              <HomePage />
+              <ShopPage />
             </MainLayout>
           }
         />
@@ -38,11 +37,12 @@ const AppRouter = () => {
             </MainLayout>
           }
         />
+
         <Route
-          path="/login"
+          path="/auth"
           element={
             <MainLayout>
-              <LoginPage />
+              <AuthPage />
             </MainLayout>
           }
         />

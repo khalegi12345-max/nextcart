@@ -16,7 +16,7 @@ const ProductFilters = ({
   const { data: categories } = useCategories();
 
   return (
-    <div className="space-y-8">
+    <div className="sticky top-24 space-y-8">
       {/* Categories */}
       <div>
         <h3 className="font-semibold mb-3">Categories</h3>

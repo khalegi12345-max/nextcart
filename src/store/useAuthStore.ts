@@ -9,7 +9,9 @@ interface User {
 
 interface AuthState {
   user: User | null;
-  login: (user: User) => void;
+  token: string | null;
+
+  login: (user: User, token: string) => void;
   logout: () => void;
 }
 
@@ -17,13 +19,24 @@ export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
       user: null,
+      token: null,
 
-      login: (user) => set({ user }),
+      login: (user, token) => {
+        set({
+          user,
+          token,
+        });
+      },
 
-      logout: () => set({ user: null }),
+      logout: () => {
+        set({
+          user: null,
+          token: null,
+        });
+      },
     }),
     {
-      name: "auth-storage",
+      name: "nextcart-auth",
     }
   )
 );
